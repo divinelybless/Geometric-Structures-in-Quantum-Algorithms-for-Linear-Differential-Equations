@@ -1,96 +1,25 @@
-# Geometric Structures in Quantum Algorithms for Linear Differential Equations
+# PHYSSCR-156718 — corrected reproducibility materials (R3)
 
-Reproducible **classical Python experiments** supporting the numerical one-dimensional Dirichlet-Poisson case study in the manuscript *Spectral Operator Theory and Geometric Structures in Quantum Algorithms for Linear Differential Equations* (manuscript reference **PHYSSCR-156718.R1**).
+Classical manufactured one-dimensional Dirichlet–Poisson calculations only. No quantum circuit or speedup is inferred. All inputs and parameter grids are unchanged from R2. Modal coefficients are assigned analytically on the known active support, so floating-point projection residues cannot create artificial nonzero filtered states.
 
-The repository contains classical discretization, filtering, fidelity, condition-ratio, input-sensitivity, and runtime diagnostics. **No quantum circuit or quantum hardware experiment is implemented, and no quantum speedup is inferred from these simulations.**
+## Run
+Verified with Python 3.13.5, NumPy 2.3.5, Matplotlib 3.10.8, Linux x86_64, OPENBLAS_NUM_THREADS=1. Install `requirements.txt`, then run:
 
-## Software and dependencies
-
-The revision calculations were checked with:
-
-- Python 3.13.5
-- NumPy 2.3.5
-- Matplotlib 3.10.8
-
-Install the declared dependencies with:
-
-```bash
+```
 python -m pip install -r requirements.txt
+OPENBLAS_NUM_THREADS=1 python reproduce_revision_figures.py
+OPENBLAS_NUM_THREADS=1 python targeted_filter_study.py
 ```
 
-## Reproduction commands
+On Windows, set the environment variable using the shell appropriate to the operating system. The first script calls `poisson_reproduce.py` and `mesh_cutoff_reproduce.py`. All outputs are written beside the scripts. Timing measurements are machine-dependent and will differ on rerun. The manuscript uses the included measured snapshot.
 
-From the repository directory:
+## File mapping
+- Figure 1: `poisson_mesh_convergence_R1.pdf`, `poisson_results.csv` (fit 2.021102).
+- Figure 2: `hard_cutoff_pareto_R1.pdf`, `hard_cutoff_discarded_weight_R1.pdf`, `hard_cutoff_parameter_study.csv`.
+- Figure 3: `mesh_cutoff_fidelity_R1.pdf`, `mesh_first_retained_mode_R1.pdf`, `mesh_cutoff_parameter_study.csv`, `mesh_cutoff_results.csv`. The zero weight in Fmax is an upper-bound convention, not normalized-state fidelity; `output_exists` is false for the zero-output region.
+- Figures 4–6: `hard_vs_tikhonov_tradeoff_R1.pdf`, `input_profile_sensitivity_R1.pdf`, `mesh_filter_sensitivity_R1.pdf`, `filter_comparison_parameter_study.csv`.
+- Numerical tables: `poisson_results.csv`, `mesh_cutoff_results.csv`, `classical_runtime_memory.csv`. The latter reports combined array storage, not peak process memory.
 
-```bash
-python poisson_reproduce.py
-python mesh_cutoff_reproduce.py
-python targeted_filter_study.py
-```
+`filter_comparison_parameter_study.csv` contains all 192 original parameter combinations, of which 20 produce no normalized state. Blank fidelity, angle and observable-bound fields mean undefined, not zero. Retained weight is zero for these rows. The smooth filter's retained hard-cutoff weight field is not applicable and is blank. Conditioning of the retained matrix subspace is still defined when it contains no input-active modes. The existing sample meshes and hard-cutoff parameters reproduce the reported nonzero fidelities and the N=946 threshold.
 
-No downloaded dataset is required. The exact solution and forcing profiles are manufactured analytically.
-
-## Script-to-result map
-
-### `poisson_reproduce.py`
-Reproduces the original one-dimensional Dirichlet-Poisson discretization and hard-cutoff calculations.
-
-Outputs include:
-
-- `poisson_results.csv`
-- mesh-convergence data used for the revised convergence figure
-- hard-filter fidelity and projective-angle data for the original mixed input
-
-The revised manuscript separately reports a least-squares convergence slope and an `O(h^2)` reference line using these discretization errors.
-
-### `mesh_cutoff_reproduce.py`
-Reproduces the fixed full-retained-subspace condition-budget example with `Gamma = 3000`.
-
-Outputs include:
-
-- `mesh_cutoff_results.csv`
-- the critical-mesh calculation
-- retained-mode and hard-cutoff fidelity diagnostics
-
-For the stated manufactured forcing, the first mesh with no nonzero admissible hard-cutoff output is `N = 946`. This is a result for the stated unpreconditioned hard-cutoff setup, not a general impossibility result for quantum linear-system algorithms.
-
-### `targeted_filter_study.py`
-Reproduces the additional **classical** comparisons requested in the R1 review.
-
-It generates:
-
-- `filter_comparison_parameter_study.csv`
-- `classical_runtime_memory.csv`
-- `hard_vs_tikhonov_tradeoff_R1.pdf`
-- `input_profile_sensitivity_R1.pdf`
-- `mesh_filter_sensitivity_R1.pdf`
-
-The script compares:
-
-- hard low-eigenvalue inverse cutoffs;
-- the smooth Tikhonov-type multiplier `lambda/(lambda^2 + eta^2)`;
-- low-frequency input modes `(1,2,3)`;
-- the mixed input modes `(1,5,11)`;
-- higher-frequency input modes `(7,11,17)`;
-- meshes `N = 63, 127, 255, 511`.
-
-It records normalized-state fidelity, Fubini-Study angle, a unit-operator-norm observable-error bound, solution-norm fraction, the relevant spectral-multiplier ratio, and reproducibility-only classical dense-eigendecomposition timing/array footprint.
-
-## Data files committed to the repository
-
-- `poisson_results.csv`: numerical values for the original Poisson discretization/filter study.
-- `mesh_cutoff_results.csv`: selected mesh-dependent hard-cutoff values reported in the manuscript.
-
-The additional parameter-study CSV files are generated deterministically by `targeted_filter_study.py` when the script is run.
-
-## Interpretation and scope
-
-The Poisson experiment uses the standard second-difference Dirichlet operator. The original mixed manufactured solution contains sine modes 1, 5, and 11. The full-retained-subspace condition ratio and the input-active condition ratio answer different questions and are reported separately in the manuscript.
-
-The Tikhonov comparison is a classical regularization comparison requested by the reviewer. It is not presented as a new quantum algorithm or as evidence of quantum computational advantage.
-
-Any postselection quantity in the manuscript is explicitly algebraic/conditional on an assumed exact block encoding. This repository does not provide a block-encoding construction, QSVT polynomial, quantum circuit, query-complexity estimate, or hardware result.
-
-## Repository scope
-
-This repository contains numerical reproducibility materials only. It does not contain the unpublished manuscript or peer-review correspondence.
+To build the revised manuscript using regenerated figures, copy the eight `*_R1.pdf` outputs into the manuscript source directory. The included source already contains the regenerated versions. No external data are needed.
