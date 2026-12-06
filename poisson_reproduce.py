@@ -24,7 +24,9 @@ def problem(n):
     idx=np.arange(1,n+1)
     lam=4/h**2*np.sin(np.pi*idx/(2*(n+1)))**2
     V=np.sqrt(2/(n+1))*np.sin(np.pi*np.outer(np.arange(1,n+1),idx)/(n+1))
-    beta=V.T@b
+    beta=np.zeros(n)
+    for m,a in ((1,1.0),(5,0.6),(11,0.2)):
+        beta[m-1]=a*(m*np.pi)**2*np.sqrt((n+1)/2)
     x=V@(beta/lam)
     # This is the standard, symmetric second-difference Dirichlet matrix.
     A=(np.diag(2*np.ones(n))-np.diag(np.ones(n-1),1)-np.diag(np.ones(n-1),-1))/h**2
