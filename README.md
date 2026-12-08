@@ -11,7 +11,7 @@ OPENBLAS_NUM_THREADS=1 python reproduce_revision_figures.py
 OPENBLAS_NUM_THREADS=1 python targeted_filter_study.py
 ```
 
-On Windows, set the environment variable using the shell appropriate to the operating system. The first script calls `poisson_reproduce.py` and `mesh_cutoff_reproduce.py`. All outputs are written beside the scripts. Timing measurements are machine-dependent and will differ on rerun. The manuscript uses the included measured snapshot.
+On Windows, set the environment variable using the shell appropriate to the operating system. The first script calls `poisson_reproduce.py` and `mesh_cutoff_reproduce.py`. All outputs are written beside the scripts. Timing measurements are machine-dependent and will differ on rerun. The manuscript uses the original measured snapshot supplied with the journal submission, not the independently regenerated timing measurements in this repository.
 
 ## File mapping
 - Figure 1: `poisson_mesh_convergence_R1.pdf`, `poisson_results.csv` (fit 2.021102).
@@ -22,4 +22,8 @@ On Windows, set the environment variable using the shell appropriate to the oper
 
 `filter_comparison_parameter_study.csv` contains all 192 original parameter combinations, of which 20 produce no normalized state. Blank fidelity, angle and observable-bound fields mean undefined, not zero. Retained weight is zero for these rows. The smooth filter's retained hard-cutoff weight field is not applicable and is blank. Conditioning of the retained matrix subspace is still defined when it contains no input-active modes. The existing sample meshes and hard-cutoff parameters reproduce the reported nonzero fidelities and the N=946 threshold.
 
-To build the revised manuscript using regenerated figures, copy the eight `*_R1.pdf` outputs into the manuscript source directory. The included source already contains the regenerated versions. No external data are needed.
+To build the revised manuscript using regenerated figures, copy the eight `*_R1.pdf` outputs into the manuscript source directory. The journal submission source contains its own figure snapshot. No external data are needed.
+
+## Independently verified R3 archive
+
+The [regenerated-r3 directory](regenerated-r3/) contains all six independently regenerated CSV files, eight PDF figures, the computational environment and SHA-256 checksums. The [successful GitHub Actions run](https://github.com/divinelybless/Geometric-Structures-in-Quantum-Algorithms-for-Linear-Differential-Equations/actions/runs/48151065744) verified all 192 parameter combinations, 20 undefined normalized outputs, the critical mesh size 946, the convergence slope and the selected fidelity values. These files are regenerated outputs, not byte-identical copies of the original journal submission snapshot. Earlier root-level CSVs are historical; use the files in `regenerated-r3/` for R3 reproduction. To verify the archive on Linux, run `cd regenerated-r3 && sha256sum -c SHA256SUMS.txt`.
