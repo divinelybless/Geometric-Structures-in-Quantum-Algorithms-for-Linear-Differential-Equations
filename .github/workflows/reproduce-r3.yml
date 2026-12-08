@@ -2,10 +2,10 @@ name: Reproduce R3 numerical results
 on:
   workflow_dispatch:
   push:
-    branches: [r3-reproducibility-staging]
+    branches: [r3-reproducibility-staging, main]
     paths: ['*.py', 'requirements.txt', '.github/workflows/reproduce-r3.yml']
 permissions:
-  contents: read
+  contents: write
 jobs:
   reproduce:
     runs-on: ubuntu-24.04
@@ -72,3 +72,15 @@ jobs:
             regenerated/SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 90
+
+      - name: Preserve verified regenerated outputs in repository
+        if: github.ref == 'refs/heads/r3-reproducibility-staging' || github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p regenerated-r3
+          cp regenerated/*.csv regenerated/*_R1.pdf regenerated/environment.txt regenerated/SHA256SUMS.txt regenerated-r3/
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add regenerated-r3/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Archive independently regenerated R3 numerical results'
+          git push origin HEAD:"$GITHUB_REF_NAME"
