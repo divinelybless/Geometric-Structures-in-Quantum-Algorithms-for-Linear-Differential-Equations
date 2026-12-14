@@ -17,7 +17,7 @@ On Windows, set the environment variable using the shell appropriate to the oper
 - Figure 1: `poisson_mesh_convergence_R1.pdf`, `poisson_results.csv` (fit 2.021102).
 - Figure 2: `hard_cutoff_pareto_R1.pdf`, `hard_cutoff_discarded_weight_R1.pdf`, `hard_cutoff_parameter_study.csv`.
 - Figure 3: `mesh_cutoff_fidelity_R1.pdf`, `mesh_first_retained_mode_R1.pdf`, `mesh_cutoff_parameter_study.csv`, `mesh_cutoff_results.csv`. The zero weight in Fmax is an upper-bound convention, not normalized-state fidelity; `output_exists` is false for the zero-output region.
-- Figures 4–6: `hard_vs_tikhonov_tradeoff_R1.pdf`, `input_profile_sensitivity_R1.pdf`, `mesh_filter_sensitivity_R1.pdf`, `filter_comparison_parameter_study.csv`.
+- Figures 4-6: `hard_vs_tikhonov_tradeoff_R1.pdf`, `input_profile_sensitivity_R1.pdf`, `mesh_filter_sensitivity_R1.pdf`, `filter_comparison_parameter_study.csv`.
 - Numerical tables: `poisson_results.csv`, `mesh_cutoff_results.csv`, `classical_runtime_memory.csv`. The latter reports combined array storage, not peak process memory.
 
 `filter_comparison_parameter_study.csv` contains all 192 original parameter combinations, of which 20 produce no normalized state. Blank fidelity, angle and observable-bound fields mean undefined, not zero. Retained weight is zero for these rows. The smooth filter's retained hard-cutoff weight field is not applicable and is blank. Conditioning of the retained matrix subspace is still defined when it contains no input-active modes. The existing sample meshes and hard-cutoff parameters reproduce the reported nonzero fidelities and the N=946 threshold.
